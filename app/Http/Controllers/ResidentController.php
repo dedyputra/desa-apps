@@ -21,14 +21,13 @@ class ResidentController extends Controller
         return view('pages.resident.create');
     }
 
-
     public function store(Request $request)
     {
         $validatedData = $request->validate([
-            'nik' => ['required', 'min:16', 'max:16'],
+            'nik' => ['required', 'digits:16', 'unique:residents,nik'],
             'name' => ['required', 'max:100'],
             'gender' => ['required', Rule::in(['male', 'female'])],
-            'birth_date' => ['required', 'string'],
+            'birth_date' => ['required', 'date', 'before_or_equal:today'],
             'birth_place' => ['required', 'max:100'],
             'address' => ['required', 'max:700'],
             'religion' => ['nullable', 'max:50'],
@@ -43,22 +42,20 @@ class ResidentController extends Controller
         return redirect('/resident')->with('success', 'Data Berhasil Ditambahkan.');
     }
 
-
-    public function edit($id)
+    public function edit(Resident $resident)
     {
-        $resident = Resident::findOrFail($id);
         return view('pages.resident.edit', [
             'resident' => $resident,
         ]);
     }
 
-    public function update(Request $request, $id)
+    public function update(Request $request, Resident $resident)
     {
         $validated = $request->validate([
-            'nik' => ['required', 'min:16', 'max:16'],
+            'nik' => ['required', 'digits:16', Rule::unique('residents', 'nik')->ignore($resident)],
             'name' => ['required', 'max:100'],
             'gender' => ['required', Rule::in(['male', 'female'])],
-            'birth_date' => ['required', 'string'],
+            'birth_date' => ['required', 'date', 'before_or_equal:today'],
             'birth_place' => ['required', 'max:100'],
             'address' => ['required', 'max:700'],
             'religion' => ['nullable', 'max:50'],
@@ -68,17 +65,15 @@ class ResidentController extends Controller
             'status' => ['required', Rule::in(['active', 'moved', 'deceased'])],
         ]);
 
-        Resident::findOrFail($id)->update($validated);
+        $resident->update($validated);
 
         return redirect('/resident')->with('success', 'Data Berhasil Diperbarui.');
     }
 
-
-
-    public function destroy($id)
+    public function destroy(Resident $resident)
     {
-        $residents = Resident::findOrFail($id);
-        $residents->delete();
+        $resident->delete();
+
         return redirect('/resident')->with('success', 'Data Berhasil Dihapus.');
     }
 }

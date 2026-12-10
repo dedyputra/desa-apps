@@ -20,7 +20,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/resident', [ResidentController::class, 'index'])->name('resident.index');
     Route::get('/resident/create', [ResidentController::class, 'create'])->name('resident.create');
     Route::post('/resident', [ResidentController::class, 'store'])->name('resident.store');
-    Route::get('/resident/{id}', [ResidentController::class, 'edit'])->name('resident.edit');
-    Route::put('/resident/{id}', [ResidentController::class, 'update'])->name('resident.update');
-    Route::delete('/resident/{id}', [ResidentController::class, 'destroy'])->name('resident.destroy');
+    Route::get('/resident/{resident}', [ResidentController::class, 'edit'])->name('resident.edit');
+    Route::put('/resident/{resident}', [ResidentController::class, 'update'])->name('resident.update');
+    Route::delete('/resident/{resident}', [ResidentController::class, 'destroy'])->name('resident.destroy');
 });

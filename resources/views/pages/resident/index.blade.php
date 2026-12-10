@@ -1,5 +1,18 @@
 @extends('layouts.app')
 @section('content')
+@php
+  $maritalLabels = [
+    'single' => 'Belum Kawin',
+    'married' => 'Sudah Menikah',
+    'divorced' => 'Cerai',
+    'widowed' => 'Janda/Duda',
+  ];
+  $statusLabels = [
+    'active' => 'Aktif',
+    'moved' => 'Pindah',
+    'deceased' => 'Almarhum',
+  ];
+@endphp
 <div class="d-sm-flex align-items-center justify-content-between mb-4">
   <h1 class="h3 mb-0 text-gray-800">Data Penduduk</h1>
   <a href="/resident/create" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm"><i class="fas fa-plus fa-sm text-white-50"></i> Tambah Data</a>
@@ -34,13 +47,15 @@
             <td>{{ $item->nik }}</td>
             <td>{{ $item->name }}</td>
             <td>{{ $item->gender == 'male' ? 'Laki-laki' : 'Perempuan' }}</td>
-            <td>{{ $item->birth_place }}, {{ $item->birth_date }}</td>
+            <td data-order="{{ \Carbon\Carbon::parse($item->birth_date)->format('Y-m-d') }}">
+              {{ $item->birth_place }}, {{ \Carbon\Carbon::parse($item->birth_date)->format('d-m-Y') }}
+            </td>
             <td>{{ $item->address }}</td>
             <td>{{ $item->religion }}</td>
-            <td>{{ $item->marital_status }} </td>
+            <td>{{ $maritalLabels[$item->marital_status] ?? $item->marital_status }}</td>
             <td>{{ $item->occupation }}</td>
             <td>{{ $item->phone }}</td>
-            <td>{{ $item->status }}</td>
+            <td>{{ $statusLabels[$item->status] ?? $item->status }}</td>
             <td>
               <div class="d-flex flex-column flex-sm-row gap-2">
                 <a href="/resident/{{ $item->id }}" class="d-inline-block mr-2 btn btn-sm btn-warning">
